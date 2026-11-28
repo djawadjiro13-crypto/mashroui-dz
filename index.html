@@ -2,171 +2,241 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mashroui DZ | مشروعي الجزائر</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17243b}
-header{background:#102d46;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:#45d69a}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(130deg,#102d46,#176c71);color:white;text-align:center;padding:65px 18px}
-.hero h1{font-size:34px;margin:0 0 15px}
-.hero p{line-height:2;color:#dcebed}
-.btn{display:inline-block;background:#35d69a;color:#102d46;padding:13px 22px;border:0;border-radius:9px;font-weight:bold;text-decoration:none;cursor:pointer;margin:8px}
-.btn2{background:white;color:#102d46}
-.container{max-width:1000px;margin:auto;padding:30px 16px}
-h2{color:#102d46}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-.stat,.panel,.project{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #102d4610}
-.stat strong{display:block;font-size:23px;color:#168b70;margin-bottom:8px}
-.panel{margin-top:25px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #d8e0e9;border-radius:8px;font-size:15px;background:white}
-textarea{min-height:100px}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:20px}
-.project h3{color:#168b70}
-.tag{color:#168b70;font-size:13px;font-weight:bold}
-footer{background:#102d46;color:white;text-align:center;padding:25px;margin-top:40px}
-@media(max-width:500px){.hero h1{font-size:27px}.stats{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروعي DZ</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 7px 0;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #176b4d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    .project {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+
+    .project:last-child {
+      border-bottom: none;
+    }
+
+    .message {
+      text-align: center;
+      color: #555;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="container">
 
-<header>
-<div class="logo">Mashroui DZ 🇩🇿</div>
-<nav>
-<a href="#home">الرئيسية</a>
-<a href="#projects">المشاريع</a>
-<a href="#add">انشر مشروعك</a>
-</nav>
-</header>
+    <h1>مشروعي DZ</h1>
+    <p class="message">منصة تجمع أصحاب المشاريع بالمستثمرين</p>
 
-<section class="hero" id="home">
-<h1>فكرتك تستحق أن تصبح مشروعاً</h1>
-<p>منصة جزائرية تجمع أصحاب المشاريع بالمستثمرين<br>
-لنصنع فرصاً جديدة ونحوّل الأفكار إلى واقع.</p>
-<a class="btn" href="#add">انشر مشروعك الآن</a>
-<a class="btn btn2" href="#projects">اكتشف المشاريع</a>
-</section>
+    <div class="card">
+      <h2>إضافة مشروع</h2>
 
-<main class="container">
-<div class="stats">
-<div class="stat"><strong id="count">0</strong>مشروع منشور</div>
-<div class="stat"><strong>الجزائر</strong>منصتنا الأولى</div>
-<div class="stat"><strong>فرص</strong>للتعاون والاستثمار</div>
-</div>
+      <form id="projectForm">
+        <input id="name" type="text"
+          placeholder="اسم المشروع" required>
 
-<section class="panel" id="add">
-<h2>🚀 انشر مشروعك</h2>
-<p>اعرض فكرتك وابحث عن مستثمر أو شريك.</p>
-<form id="projectForm">
-<input id="name" placeholder="اسم المشروع" required>
-<select id="category" required>
-<option value="">اختر مجال المشروع</option>
-<option>التكنولوجيا</option>
-<option>الصناعة</option>
-<option>التجارة</option>
-<option>الفلاحة</option>
-<option>الخدمات</option>
-<option>أخرى</option>
-</select>
-<input id="budget" type="number" min="0" placeholder="رأس المال المطلوب بالدينار الجزائري" required>
-<textarea id="description" placeholder="اشرح فكرتك ومشروعك..." required></textarea>
-<input id="contact" type="text" placeholder="وسيلة التواصل (بريد إلكتروني أو هاتف)" required>
-<button class="btn" type="submit">نشر المشروع</button>
-</form>
-</section>
+        <select id="category" required>
+          <option value="">اختر مجال المشروع</option>
+          <option value="تكنولوجيا">تكنولوجيا</option>
+          <option value="صناعة">صناعة</option>
+          <option value="تجارة">تجارة</option>
+          <option value="فلاحة">فلاحة</option>
+          <option value="خدمات">خدمات</option>
+          <option value="أخرى">أخرى</option>
+        </select>
 
-<section id="projects">
-<h2>💡 اكتشف المشاريع</h2>
-<input id="search" placeholder="ابحث عن مشروع أو مجال..." >
-<div class="projects" id="projectList"></div>
-</section>
-</main>
+        <input id="budget" type="number"
+          placeholder="المبلغ المطلوب بالدينار">
 
-<footer>
-<h3>Mashroui DZ 🇩🇿</h3>
-<p>معاً نبني مستقبل المشاريع والاستثمار في الجزائر.</p>
-<p>© 2026 Mashroui DZ</p>
-</footer>
+        <textarea id="description"
+          placeholder="وصف المشروع" required></textarea>
 
-<script>
-let projects=JSON.parse(localStorage.getItem("mashrouiProjects")||"[]");
+        <input id="contact" type="text"
+          placeholder="اسم صاحب المشروع أو وسيلة التواصل" required>
 
-function display(){
-const list=document.getElementById("projectList");
-const q=document.getElementById("search").value.toLowerCase();
-const filtered=projects.filter(p=>
-(p.name+p.category+p.description).toLowerCase().includes(q)
-);
-document.getElementById("count").textContent=projects.length;
-list.innerHTML="";
-filtered.forEach(p=>{
-const card=document.createElement("div");
-card.className="project";
-const title=document.createElement("h3");
-title.textContent=p.name;
-const tag=document.createElement("div");
-tag.className="tag";
-tag.textContent=p.category;
-const desc=document.createElement("p");
-desc.textContent=p.description;
-const budget=document.createElement("p");
-budget.textContent="رأس المال المطلوب: "+Number(p.budget).toLocaleString("ar-DZ")+" دج";
-const contact=document.createElement("p");
-contact.textContent="التواصل: "+p.contact;
-card.append(title,tag,desc,budget,contact);
-list.appendChild(card);
-});
-if(filtered.length===0)list.textContent="لا توجد مشاريع حالياً.";
-}
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-  ):
-document.getElementById("projectForm").addEventListener("submit",async function(e){
-e.،
-name:document.getElementById("name").value,
-category:document.getElementById("category").value,
-budget:document.getElementById("budget").value,
-description:document.getElementById("description").value,
-contact:document.getElementById("contact").value
-});
-const { data, error } = await supabaseClient
-  .from("projects")
-  .insert([{
-    title: document.getElementById("name").value,
-    description: document.getElementById("description").value,
-    category: document.getElementById("category").value,
-    funding_goal: Number(document.getElementById("budget").value) || 0,
-    owner_name: document.getElementById("contact").value
-  }]);
+        <button id="submitButton" type="submit">
+          إضافة المشروع
+        </button>
+      </form>
+    </div>
 
-if (error) {
-  alert("حدث خطأ: " + error.message);
-  return;
-}
-this.reset();
-display();
-alert("تمت إضافة المشروع على هذا الجهاز بنجاح!");
-});
-document.getElementById("search").addEventListener("input",display);
-display();
-</script>
+    <div class="card">
+      <h2>المشاريع المنشورة</h2>
+
+      <input id="search" type="search"
+        placeholder="ابحث عن مشروع...">
+
+      <div id="projectsList">
+        <p class="message">جاري تحميل المشاريع...</p>
+      </div>
+    </div>
+
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const project_URL = "https://kofxyizqfzvbzefkcuoe.supabase.co/rest/v1/";
-const publishable_key= "sb_publishable_5VPPpSJb7CcZLfU_w8Ro0A_AhBXu6fT";
+  <script>
+    // 1. بيانات الاتصال بـ Supabase
+    const SUPABASE_URL = "https://kofxyizqfzvbzefkcuoe.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_5VPPpSJb7CcZLfU_w8Ro0A_AhBXu6fT";
 
+    // 2. إنشاء الاتصال
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-console.log("Mashroui DZ connected to Supabase!");
+    // 3. عناصر الصفحة
+    const projectForm = document.getElementById("projectForm");
+    const projectsList = document.getElementById("projectsList");
+    const searchInput = document.getElementById("search");
+    const submitButton = document.getElementById("submitButton");
 
-<script>
+    let projects = [];
 
-console.log("Mashroui DZ connected to Supabase!");
-</script>
+    // 4. عرض المشاريع
+    function displayProjects() {
+      const searchText = searchInput.value.trim().toLowerCase();
+
+      const filteredProjects = projects.filter(project =>
+        (project.title || "").toLowerCase().includes(searchText) ||
+        (project.category || "").toLowerCase().includes(searchText)
+      );
+
+      projectsList.replaceChildren();
+
+      if (filteredProjects.length === 0) {
+        projectsList.textContent = "لا توجد مشاريع حالياً.";
+        return;
+      }
+
+      filteredProjects.forEach(project => {
+        const card = document.createElement("div");
+        card.className = "project";
+
+        const title = document.createElement("h3");
+        title.textContent = project.title;
+
+        const category = document.createElement("p");
+        category.textContent = "المجال: " + (project.category || "غير محدد");
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const budget = document.createElement("p");
+        budget.textContent = "التمويل المطلوب: " +
+          Number(project.funding_goal || 0).toLocaleString("ar-DZ") + " دج";
+
+        const owner = document.createElement("p");
+        owner.textContent = "صاحب المشروع: " + (project.owner_name || "");
+
+        card.append(title, category, description, budget, owner);
+        projectsList.appendChild(card);
+      });
+    }
+
+    // 5. جلب المشاريع من قاعدة البيانات
+    async function loadProjects() {
+      projectsList.textContent = "جاري تحميل المشاريع...";
+
+      const { data, error } = await supabaseClient
+        .from("projects")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        projectsList.textContent = "تعذر تحميل المشاريع: " + error.message;
+        return;
+      }
+
+      projects = data || [];
+      displayProjects();
+    }
+
+    // 6. إضافة مشروع جديد
+    projectForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "جاري الحفظ...";
+
+      const newProject = {
+        title: document.getElementById("name").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        category: document.getElementById("category").value,
+        funding_goal: Number(document.getElementById("budget").value) || 0,
+        owner_name: document.getElementById("contact").value.trim()
+      };
+
+      const { error } = await supabaseClient
+        .from("projects")
+        .insert([newProject]);
+
+      submitButton.disabled = false;
+      submitButton.textContent = "إضافة المشروع";
+
+      if (error) {
+        alert("حدث خطأ أثناء الحفظ: " + error.message);
+        return;
+      }
+
+      projectForm.reset();
+      alert("تمت إضافة المشروع بنجاح!");
+      await loadProjects();
+    });
+
+    // 7. البحث
+    searchInput.addEventListener("input", displayProjects);
+
+    // 8. تشغيل الصفحة
+    loadProjects();
+  </script>
 </body>
-  </html>
-  
+</html>
