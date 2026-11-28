@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mashroui DZ | مشروعي</title>
+<style>
+:root {
+  --green:#087b50;
+  --dark:#102b23;
+  --gold:#e8b94f;
+  --bg:#f5f8f6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:#20342c;
+}
+header{
+  background:var(--dark);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:var(--gold)}
+nav a{
+  color:white;text-decoration:none;
+  margin:0 9px;font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#103c2e,#087b50);
+  color:white;
+  padding:65px 7%;
+  text-align:center;
+}
+.hero h1{font-size:36px;margin:0 0 18px}
+.hero p{font-size:17px;line-height:1.9}
+.hero button{margin-top:15px}
+button{
+  border:0;border-radius:9px;
+  padding:13px 20px;
+  background:var(--gold);
+  color:#172c23;font-weight:bold;
+  cursor:pointer;font-size:15px;
+}
+button:hover{opacity:.9}
+.primary{background:var(--green);color:white}
+.container{padding:35px 6%;max-width:1200px;margin:auto}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:-25px;
+}
+.stat{
+  background:white;padding:23px;
+  border-radius:12px;text-align:center;
+  box-shadow:0 4px 18px #0000000b;
+}
+.stat strong{display:block;color:var(--green);font-size:25px}
+.search{
+  display:flex;gap:10px;margin:20px 0;
+}
+input,textarea,select{
+  width:100%;padding:13px;
+  border:1px solid #d9e2dc;
+  border-radius:8px;font-size:15px;
+  font-family:inherit;
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:white;border:1px solid #ddd}
+.filters button.active{background:var(--green);color:white}
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;border-radius:13px;
+  padding:20px;border:1px solid #e6ece8;
+}
+.card h3{margin:12px 0}
+.category{color:var(--green);font-size:13px}
+.amount{font-size:19px;font-weight:bold;color:var(--green)}
+.card p{line-height:1.8;color:#64736b}
+.progress{height:8px;background:#e7eee9;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--green)}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#0009;z-index:5;
+  align-items:center;justify-content:center;
+  padding:15px;
+}
+.modal-box{
+  background:white;padding:25px;
+  border-radius:14px;width:100%;max-width:480px;
+  max-height:90vh;overflow:auto;
+}
+.modal-box input,.modal-box textarea,.modal-box select{margin:8px 0 14px}
+footer{
+  text-align:center;background:var(--dark);
+  color:white;padding:25px;margin-top:40px;
+}
+@media(max-width:600px){
+  .hero h1{font-size:27px}
+  .stats{grid-template-columns:1fr}
+  nav{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Mashroui <span>DZ 🇩🇿</span></div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#projects">المشاريع</a>
+    <a href="#about">من نحن</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>فكرتك تستحق أن تصبح مشروعاً</h1>
+  <p>
+    منصة جزائرية تجمع أصحاب المشاريع بالمستثمرين.
+    انشر فكرتك وابحث عن شريكك المناسب.
+  </p>
+  <button onclick="openModal()">+ انشر مشروعك الآن</button>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat">
+      <strong id="projectCount">0</strong>
+      المشاريع
+    </div>
+    <div class="stat">
+      <strong>58</strong>
+      ولاية جزائرية
+    </div>
+    <div class="stat">
+      <strong>100%</strong>
+      طموح جزائري
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>اكتشف المشاريع</h2>
+    <div class="search">
+      <input id="search" placeholder="ابحث عن مشروع..." oninput="render()">
+    </div>
+    <div class="filters">
+      <button class="active" onclick="filter('الكل',this)">الكل</button>
+      <button onclick="filter('التكنولوجيا',this)">التكنولوجيا</button>
+      <button onclick="filter('الصناعة',this)">الصناعة</button>
+      <button onclick="filter('الفلاحة',this)">الفلاحة</button>
+      <button onclick="filter('التجارة',this)">التجارة</button>
+    </div>
+    <div class="projects" id="projectList"></div>
+  </section>
+
+  <section id="about" style="margin-top:55px">
+    <h2>ما هي Mashroui DZ؟</h2>
+    <p style="line-height:2">
+      مشروعي DZ منصة تهدف إلى مساعدة أصحاب الأفكار والمشاريع
+      في العثور على مستثمرين وشركاء، وفتح فرص جديدة لريادة الأعمال
+      في الجزائر.
+    </p>
+  </section>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2>أضف مشروعك</h2>
+    <form id="projectForm">
+      <label>اسم المشروع</label>
+      <input id="name" required placeholder="اسم مشروعك">
+
+      <label>المجال</label>
+      <select id="category">
+        <option>التكنولوجيا</option>
+        <option>الصناعة</option>
+        <option>الفلاحة</option>
+        <option>التجارة</option>
+      </select>
+
+      <label>الولاية</label>
+      <input id="wilaya" required placeholder="مثلاً: وهران">
+
+      <label>رأس المال المطلوب (دج)</label>
+      <input id="amount" type="number" min="1" required>
+
+      <label>وصف المشروع</label>
+      <textarea id="description" rows="4" required></textarea>
+
+      <button class="primary" type="submit">نشر المشروع</button>
+      <button type="button" onclick="closeModal()">إلغاء</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">Mashroui <span>DZ 🇩🇿</span></div>
+  <p>معاً نبني مستقبل المشاريع الجزائرية</p>
+  <small>© 2026 Mashroui DZ</small>
+</footer>
+
+<script>
+let projects = JSON.parse(localStorage.getItem("mashroui_projects") || "[]");
+let currentFilter = "الكل";
+
+function save(){
+  localStorage.setItem("mashroui_projects",JSON.stringify(projects));
+}
+
+function render(){
+  const list=document.getElementById("projectList");
+  const search=document.getElementById("search").value.trim().toLowerCase();
+
+  const filtered=projects.filter(p=>{
+    const matchFilter=currentFilter==="الكل" || p.category===currentFilter;
+    const matchSearch=(p.name+" "+p.description+" "+p.wilaya).toLowerCase().includes(search);
+    return matchFilter && matchSearch;
+  });
+
+  document.getElementById("projectCount").textContent=projects.length;
+
+  if(filtered.length===0){
+    list.innerHTML="<p>لا توجد مشاريع حالياً. كن أول من ينشر مشروعه!</p>";
+    return;
+  }
+
+  list.innerHTML=filtered.map(p=>`
+    <article class="card">
+      <span class="category">${p.category} • ${p.wilaya}</span>
+      <h3>${escapeHTML(p.name)}</h3>
+      <p>${escapeHTML(p.description)}</p>
+      <div class="amount">${Number(p.amount).toLocaleString("ar-DZ")} دج</div>
+      <small>رأس المال المطلوب</small>
+      <div style="margin-top:15px" class="progress"><div style="width:0%"></div></div>
+      <p>فرصة للتواصل مع صاحب المشروع</p>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function filter(category,button){
+  currentFilter=category;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}
+
+function openModal(){
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("projectForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  projects.unshift({
+    name:document.getElementById("name").value.trim(),
+    category:document.getElementById("category").value,
+    wilaya:document.getElementById("wilaya").value.trim(),
+    amount:document.getElementById("amount").value,
+    description:document.getElementById("description").value.trim()
+  });
+
+  save();
+  render();
+  this.reset();
+  closeModal();
+  alert("تمت إضافة المشروع إلى هذه النسخة بنجاح!");
+});
+
+render();
+</script>
+</body>
+</html>
