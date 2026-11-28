@@ -133,7 +133,20 @@ budget:document.getElementById("budget").value,
 description:document.getElementById("description").value,
 contact:document.getElementById("contact").value
 });
-localStorage.setItem("mashrouiProjects",JSON.stringify(projects));
+const { data, error } = await supabaseClient
+  .from("projects")
+  .insert([{
+    title: document.getElementById("name").value,
+    description: document.getElementById("description").value,
+    category: document.getElementById("category").value,
+    funding_goal: Number(document.getElementById("budget").value) || 0,
+    owner_name: document.getElementById("contact").value
+  }]);
+
+if (error) {
+  alert("حدث خطأ: " + error.message);
+  return;
+}
 this.reset();
 display();
 alert("تمت إضافة المشروع على هذا الجهاز بنجاح!");
