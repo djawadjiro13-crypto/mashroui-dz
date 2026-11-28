@@ -44,7 +44,7 @@
 
     button {
       background: #176b4d;
-      color: white;
+      color: white ;blue
       border: none;
       cursor: pointer;
     }
@@ -77,7 +77,25 @@
 
     <div class="card">
       <h2>إضافة مشروع</h2>
+<div class="card">
+  <h2>حساب المستخدم</h2>
 
+  <input id="email" type="email"
+    placeholder="البريد الإلكتروني">
+
+  <input id="password" type="password"
+    placeholder="كلمة المرور">
+
+  <button id="signupButton" type="button">
+    إنشاء حساب
+  </button>
+
+  <button id="loginButton" type="button">
+    تسجيل الدخول
+  </button>
+
+  <p id="authMessage"></p>
+</div>
       <form id="projectForm">
         <input id="name" type="text"
           placeholder="اسم المشروع" required>
@@ -132,7 +150,32 @@
       SUPABASE_URL,
       SUPABASE_KEY
     );
+// تسجيل وإنشاء حساب المستخدم
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const authMessage = document.getElementById("authMessage");
 
+document.getElementById("signupButton").addEventListener("click", async function() {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+
+  authMessage.textContent = error
+    ? error.message
+    : "تم إنشاء الحساب! تحقق من بريدك الإلكتروني لتأكيده.";
+});
+
+document.getElementById("loginButton").addEventListener("click", async function() {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+
+  authMessage.textContent = error
+    ? error.message
+    : "تم تسجيل الدخول بنجاح!";
+});
     // 3. عناصر الصفحة
     const projectForm = document.getElementById("projectForm");
     const projectsList = document.getElementById("projectsList");
