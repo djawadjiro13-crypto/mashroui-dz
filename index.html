@@ -250,8 +250,16 @@ document.getElementById("loginButton").addEventListener("click", async function(
       submitButton.disabled = true;
       submitButton.textContent = "جاري الحفظ...";
 
-      const newProject = {
-        title: document.getElementById("name").value.trim(),
+      const { data: { user } } = await supabaseClient.auth.getUser();
+
+if (!user) {
+  alert("يجب تسجيل الدخول أولاً");
+  return;
+}
+
+const newProject = {
+  user_id: user.id,
+  title: document.getElementById("name").value.trim(),
         description: document.getElementById("description").value.trim(),
         category: document.getElementById("category").value,
         funding_goal: Number(document.getElementById("budget").value) || 0,
