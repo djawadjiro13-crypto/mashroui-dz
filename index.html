@@ -124,9 +124,8 @@ if(filtered.length===0)list.textContent="لا توجد مشاريع حالياً
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
-document.getElementById("projectForm").addEventListener("submit",function(e){
-e.preventDefault();
-projects.unshift({
+document.getElementById("projectForm").addEventListener("submit",asyc function(e){
+e.،
 name:document.getElementById("name").value,
 category:document.getElementById("category").value,
 budget:document.getElementById("budget").value,
@@ -157,21 +156,15 @@ display();
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const project_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-const publishable_key= "https://kofxyizqfzvbzefkcuoe.supabase.co/rest/v1/";
+const project_URL = "https://kofxyizqfzvbzefkcuoe.supabase.co/rest/v1/";
+const publishable_key= "sb_publishable_5VPPpSJb7CcZLfU_w8Ro0A_AhBXu6fT";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
 
 console.log("Mashroui DZ connected to Supabase!");
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const project_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-const publishable_KEY = "https://kofxyizqfzvbzefkcuoe.supabase.co/rest/v1/";
 
 console.log("Mashroui DZ connected to Supabase!");
 </script>
