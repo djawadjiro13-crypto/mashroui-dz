@@ -139,6 +139,19 @@ alert("تمت إضافة المشروع على هذا الجهاز بنجاح!")
 document.getElementById("search").addEventListener("input",display);
 display();
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "ضع_PROJECT_URL_هنا";
+const SUPABASE_KEY = "ضع_PUBLISHABLE_KEY_هنا";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Mashroui DZ connected to Supabase!");
+</script>
 </body>
   </html>
   
