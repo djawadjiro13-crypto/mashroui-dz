@@ -121,7 +121,9 @@ list.appendChild(card);
 });
 if(filtered.length===0)list.textContent="لا توجد مشاريع حالياً.";
 }
-
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 document.getElementById("projectForm").addEventListener("submit",function(e){
 e.preventDefault();
 projects.unshift({
@@ -157,11 +159,6 @@ console.log("Mashroui DZ connected to Supabase!");
 <script>
 const project_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 const publishable_KEY = "https://kofxyizqfzvbzefkcuoe.supabase.co/rest/v1/";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
 
 console.log("Mashroui DZ connected to Supabase!");
 </script>
